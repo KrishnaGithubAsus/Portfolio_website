@@ -1,0 +1,340 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  /* Light Gallery Mode */
+  --bg-canvas: #faf9f5;
+  --bg-surface: #f2f0ea;
+  --bg-elevated: #ffffff;
+  --text-ink: #111110;
+  --text-secondary: #3f3d38;
+  --text-muted: #69655d;
+  --border-hairline: rgba(17, 17, 16, 0.12);
+
+  /* Frosted Glassmorphism Tokens (Light) */
+  --glass-bg: rgba(255, 253, 249, 0.62);
+  --glass-bg-strong: rgba(255, 253, 249, 0.78);
+  --glass-border: rgba(17, 17, 16, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 18px 44px -16px rgba(17, 17, 16, 0.16);
+
+  /* Ancient Parchment Scroll Tokens (Light) */
+  --scroll-bg: rgba(246, 239, 224, 0.84);
+  --scroll-bg-edge: rgba(233, 221, 197, 0.9);
+  --scroll-ink: #1c1813;
+  --scroll-muted: #524738;
+  --scroll-border: rgba(184, 142, 50, 0.42);
+
+  /* Default Heritage Accent (Japanese Vermilion + 4 Shades, Zero Blue/Violet/Indigo) */
+  --color-accent: #d9381e;
+  --color-accent-1: #8f1d0c;
+  --color-accent-2: #f05a3c;
+  --color-accent-3: #f6a18e;
+  --color-accent-4: #fdf2ef;
+  --color-gold: #b88e32;
+}
+
+.dark {
+  /* Default Obsidian Dark Mode */
+  --bg-canvas: #090908;
+  --bg-surface: #11100e;
+  --bg-elevated: #171513;
+  --text-ink: #f6f3ec;
+  --text-secondary: #cac4b8;
+  --text-muted: #938c80;
+  --border-hairline: rgba(246, 243, 236, 0.13);
+
+  /* Frosted Glassmorphism Tokens (Dark Obsidian Glass) */
+  --glass-bg: rgba(18, 16, 14, 0.56);
+  --glass-bg-strong: rgba(16, 14, 12, 0.74);
+  --glass-border: rgba(246, 243, 236, 0.15);
+  --glass-highlight: rgba(255, 246, 226, 0.12);
+  --glass-shadow: 0 24px 54px -18px rgba(0, 0, 0, 0.68);
+
+  /* Ancient Illuminated Dark Parchment / Aged Vellum Tokens (Dark) */
+  --scroll-bg: rgba(29, 23, 17, 0.78);
+  --scroll-bg-edge: rgba(18, 14, 10, 0.88);
+  --scroll-ink: #f6eee0;
+  --scroll-muted: #c2b399;
+  --scroll-border: rgba(212, 175, 90, 0.36);
+
+  --color-accent-4: rgba(217, 56, 30, 0.16);
+  --color-gold: #d4af5a;
+}
+
+/* 4 Cultural Art Heritage Accent Palettes (Strictly zero blue/violet/indigo) */
+[data-heritage="japanese"] {
+  --color-accent: #d9381e;
+  --color-accent-1: #8f1d0c;
+  --color-accent-2: #f05a3c;
+  --color-accent-3: #f6a18e;
+  --color-gold: #d4af5a;
+}
+
+[data-heritage="indian"] {
+  --color-accent: #e04a1b;
+  --color-accent-1: #942608;
+  --color-accent-2: #f4723e;
+  --color-accent-3: #f8b18e;
+  --color-gold: #d9a441;
+}
+
+[data-heritage="egyptian"] {
+  --color-accent: #c8431a;
+  --color-accent-1: #7e230b;
+  --color-accent-2: #e56b3e;
+  --color-accent-3: #f0aa88;
+  --color-gold: #dfb14b;
+}
+
+[data-heritage="european"] {
+  --color-accent: #c42b23;
+  --color-accent-1: #7a1410;
+  --color-accent-2: #e24f45;
+  --color-accent-3: #f09b94;
+  --color-gold: #c59b5f;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    scroll-behavior: auto;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    transition: background-color 280ms ease, color 280ms ease;
+  }
+
+  ::selection {
+    background-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+/* Signature Glassmorphism Surfaces (for non-WebGL cards & panels) */
+.glass-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+
+.glass-panel {
+  background: var(--glass-bg-strong);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+}
+
+/* 1 Main Color + 4 Tonal Shades Gradients */
+.accent-gradient-bar {
+  background: linear-gradient(
+    90deg,
+    var(--color-accent-1) 0%,
+    var(--color-accent) 36%,
+    var(--color-accent-2) 72%,
+    var(--color-accent-3) 100%
+  );
+}
+
+.accent-gradient-cta {
+  background: linear-gradient(
+    135deg,
+    var(--color-accent-1) 0%,
+    var(--color-accent) 55%,
+    var(--color-accent-2) 100%
+  );
+}
+
+.ancient-scroll-surface {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    var(--scroll-bg) 0%,
+    var(--scroll-bg-edge) 100%
+  );
+  border-color: var(--scroll-border);
+  color: var(--scroll-ink);
+  box-shadow: var(--glass-shadow), inset 0 1px 0 0 rgba(212, 175, 90, 0.22);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+}
+
+/* Editorial underline hover */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.nav-link-underline:hover::after,
+.nav-link-underline:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Magical Ink Glow Reveal (compositor-only: opacity, transform, filter) */
+@keyframes magicalInkEmerge {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+    filter: blur(5px) drop-shadow(0 0 12px var(--color-gold));
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0px) drop-shadow(0 0 8px var(--color-accent-2));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px) drop-shadow(0 0 0 transparent);
+  }
+}
+
+.magical-ink-word {
+  display: inline-block;
+  animation: magicalInkEmerge 680ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Subtle 2D SVG flow pulse */
+@keyframes flowDash {
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+.svg-flow-line {
+  stroke-dasharray: 6 6;
+  animation: flowDash 1.8s linear infinite;
+}
+
+@keyframes slowOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.svg-slow-orbit {
+  transform-origin: center;
+  animation: slowOrbit 36s linear infinite;
+}
+
+@keyframes eqBar {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+.audio-eq-bar {
+  transform-origin: bottom;
+  animation: eqBar 900ms ease-in-out infinite;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Hide native scrollbars cleanly */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Gentle compositor-only floating drift for ancient scripts & symbols */
+@keyframes floatAncientSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes floatAncientDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, -10px, 0) rotate(1.5deg);
+  }
+}
+
+.float-ancient-slow {
+  animation: floatAncientSlow 9s ease-in-out infinite;
+}
+
+.float-ancient-drift {
+  animation: floatAncientDrift 12s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
